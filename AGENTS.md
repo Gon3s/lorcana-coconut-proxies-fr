@@ -19,8 +19,8 @@ constructions reproductibles.
 - Ne pas modifier les fichiers générés sous `dist/` ni les committer.
 - N'accepter une nouvelle image ou une nouvelle empreinte qu'après comparaison
   humaine de la source. `sync-sources --accept-changes` exige cette validation.
-- Ne pas modifier `AGENTS.md`, `.agents/` ou `.github/workflows/` dans une
-  feature ordinaire. Ces fichiers de confiance passent par une PR dédiée et
+- Ne pas modifier `AGENTS.md`, `.agents/`, `.claude/` ou `.github/workflows/`
+  dans une feature ordinaire. Ces fichiers de confiance passent par une PR dédiée et
   une validation humaine.
 - Ne jamais déployer ni pousser sur `main`. Le merge et la revue visuelle des
   cartes, de la page et des PDF restent humains.
@@ -47,6 +47,10 @@ git diff --check
 node --test tests/site.test.js
 .venv/bin/python -m coconut build --out dist
 ```
+
+Après un changement visible (carte, texte, générateur, page ou style), suivre
+[`.claude/skills/verify/SKILL.md`](.claude/skills/verify/SKILL.md) : captures de
+la page, d'une carte agrandie et des planches, à relire avant la PR.
 
 Le build ordinaire utilise seulement les sources locales. L'import distant est
 une opération séparée, réservée aux tâches qui demandent explicitement une
