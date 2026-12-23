@@ -104,6 +104,37 @@ class ImportTests(unittest.TestCase):
         }])
         self.assertNotIn('effet_fr', manifest['cards'][0])
 
+    def test_changed_card_is_listed_in_manifest_and_summary(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            previous = {column: '' for column in CSV_COLUMNS}
+            previous.update(id='coconut-001', name_en='Ariel', subtitle_en='Subtitle',
+                            ref_image_detail='https://host/coconut-cards/001_a.jpg',
+                            ref_image_settings='https://host/coconut-cards/001_settings.jpg')
+            write_cards(root / 'data' / 'coconut-cards.csv', [previous])
+            english = {'coconut_cards': [coconut(1, 'Ariel', 'b')]}
+            french = {'coconut_cards': [coconut(1, 'Ariel')]}
+            report = import_catalog(root, english, french, persist=False)
+
+            manifest = review_manifest(report, english, french)
+            self.assertEqual(manifest['cards'], [])
+            self.assertEqual(manifest['changed'], [{
+                'id': 'coconut-001', 'name': 'Ariel — Subtitle',
+                'changes': {'ref_image_detail': {
+                    'previous': 'https://host/coconut-cards/001_a.jpg',
+                    'incoming': 'https://host/coconut-cards/001_b.jpg'}},
+            }])
+            summary = format_check_summary(report, english, french)
+            self.assertIn('Aucune nouvelle carte Coconut', summary)
+            self.assertIn('1 carte modifiée à relire', summary)
+            self.assertIn('[après](https://host/coconut-cards/001_b.jpg)', summary)
+
+    def test_official_name_change_alone_is_not_staged_for_review(self):
+        report = {'added': [], 'changed': {},
+                  'official_changes': {'coconut-001': {'name_fr': {'previous': 'Ariel', 'incoming': 'ARIEL'}}}}
+        manifest = review_manifest(report, {'coconut_cards': []}, {'coconut_cards': []})
+        self.assertEqual((manifest['cards'], manifest['changed']), ([], []))
+
     def test_check_command_writes_review_manifest_without_editing_csv(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

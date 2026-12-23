@@ -31,7 +31,7 @@ jobs:
     permissions:
       contents: read
     outputs:
-      has_new: ${{ steps.catalog.outputs.has_new }}
+      needs_review: ${{ steps.catalog.outputs.needs_review }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v7
@@ -39,18 +39,20 @@ jobs:
           python-version: '3.12'
       - id: catalog
         run: |
-          python -m coconut check --fetch --report check-report.json --summary "$GITHUB_STEP_SUMMARY" --review-manifest pending-coconuts.json
-          python -c "import json; print('has_new=' + str(bool(json.load(open('check-report.json', encoding='utf-8'))['added'])).lower())" >> "$GITHUB_OUTPUT"
+          python -m coconut check --fetch --report check-report.json --summary check-summary.md --review-manifest pending-coconuts.json
+          cat check-summary.md >> "$GITHUB_STEP_SUMMARY"
+          python -c "import json; m = json.load(open('pending-coconuts.json', encoding='utf-8')); print('needs_review=' + str(bool(m['cards'] or m['changed'])).lower())" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: coconut-catalog-check
           path: |
             check-report.json
+            check-summary.md
             pending-coconuts.json
           if-no-files-found: error
 
   review-new-cards:
-    if: github.ref == 'refs/heads/main' && needs.check-catalog.outputs.has_new == 'true' && github.repository == 'Gon3s/lorcana-coconut-proxies-fr'
+    if: github.ref == 'refs/heads/main' && needs.check-catalog.outputs.needs_review == 'true' && github.repository == 'Gon3s/lorcana-coconut-proxies-fr'
     needs: check-catalog
     runs-on: ubuntu-latest
     permissions:
@@ -61,18 +63,45 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: coconut-catalog-check
-      - run: mkdir -p reviews && cp pending-coconuts.json reviews/pending-coconuts.json
-      - uses: peter-evans/create-pull-request@v7
+      # create-pull-request resets its branch: never run it over someone's review work.
+      # The bot is the committer of its own commits, but not their author.
+      - id: branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: automation/review-new-coconuts
+        run: |
+          number=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=$GITHUB_REPOSITORY_OWNER:$BRANCH" --jq '.[0].number // empty')
+          human=''
+          if [ -n "$number" ]; then
+            human=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$number/commits" --jq '.[] | select(.committer.login != "github-actions[bot]") | .sha')
+          fi
+          if [ -n "$human" ]; then
+            echo "::warning::Pull request $number holds review work and was left unchanged. Merge or close it, then run the check again."
+            echo 'untouched=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'untouched=false' >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.branch.outputs.untouched == 'false'
+        run: |
+          mkdir -p reviews && cp pending-coconuts.json reviews/pending-coconuts.json
+          {
+            cat check-summary.md
+            echo
+            echo '## Before merging'
+            echo
+            echo 'Follow `docs/MAINTENANCE.md`: transcribe each effect from its detailed image, obtain a reviewed French translation, sync the source images, and inspect both languages and PDFs. For a new card, also confirm the matching official FR card and its high-resolution art.'
+            echo
+            echo 'Remove `reviews/pending-coconuts.json` when the cards are ready: while it stays on main, the same changes open no new pull request. The CI starts with the first commit pushed by a person. The site publishes after this PR is merged into main.'
+          } > "$RUNNER_TEMP/review-body.md"
+      - if: steps.branch.outputs.untouched == 'false'
+        uses: peter-evans/create-pull-request@v7
         with:
           branch: automation/review-new-coconuts
           base: main
           draft: true
-          commit-message: 'chore: stage new Coconut cards for review'
-          title: 'Review new Coconut cards'
-          body: |
-            The weekly catalog check found new Coconut cards. `reviews/pending-coconuts.json` contains their original EN labels and source URLs.
-
-            Before merging, transcribe each Coconut effect from its detailed image, confirm the matching official FR card and high-resolution art, obtain a reviewed French translation, sync the source images, and inspect both languages and PDFs. Remove the pending manifest when the cards are ready. The site publishes after this PR is merged into main.
+          commit-message: 'chore: stage Coconut catalog changes for review'
+          title: 'Review new or changed Coconut cards'
+          body-path: ${{ runner.temp }}/review-body.md
           add-paths: reviews/pending-coconuts.json
 
   build:
