@@ -41,7 +41,7 @@ Pour vérifier les nouvelles cartes sans modifier le CSV ni télécharger les im
 python -m coconut check --fetch --report check-report.json
 ```
 
-Le contrôle s'exécute chaque samedi à partir de 08:17 UTC, puis reconstruit et publie le site avec les cartes déjà validées. Une nouvelle carte ouvre une PR brouillon contenant ses références source ; sa traduction et ses images doivent être relues avant fusion. Dans **Actions → Build Coconut cards and deploy Pages → Run workflow**, `operation: check` contrôle et peut ouvrir cette PR sans reconstruire le site ; `operation: weekly` lance le processus complet à la demande. Le rapport figure dans le résumé du run et dans l'artefact `coconut-catalog-check`.
+Le contrôle s'exécute chaque samedi à partir de 08:17 UTC, puis reconstruit et publie le site avec les cartes déjà validées. Une carte nouvelle ou modifiée ouvre une PR brouillon contenant ses références source ; sa traduction et ses images doivent être relues avant fusion. Dans **Actions → Build Coconut cards and deploy Pages → Run workflow**, `operation: check` contrôle et peut ouvrir cette PR sans reconstruire le site ; `operation: weekly` lance le processus complet à la demande. Le rapport figure dans le résumé du run et dans l'artefact `coconut-catalog-check`.
 
 La création automatique de PR nécessite l'option GitHub **Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests**. La procédure détaillée figure dans [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md).
 
