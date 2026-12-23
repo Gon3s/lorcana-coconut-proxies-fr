@@ -148,7 +148,7 @@
     "assets/source/coconut-012-art_fr_hd.jpg": "784dd2c4ec0fa5a3ac7ac3d9c55fe9c8d1a70b22d78bb23cbedb42eeb1a45ae5",
     "assets/source/coconut-012-detail.jpg": "a58a44db0166f952ecd543e8e7c46c8976df63f1f4ce7028e35c055936be8d1f",
     "assets/source/coconut-013-art_fr_hd.jpg": "7fe78efabab465020363602da6b82aacc516a88cb3bf2e2e33cc614d56e1b797",
-    "assets/source/coconut-013-detail.jpg": "16323a919e244f29310d4962c2599de9cfa23dae8e7dcfaafe7e79c76818ef6b",
+    "assets/source/coconut-013-detail.jpg": "fc4f274832f6b3c3c12a05539abaa74c5e2f197215d3e7d83aaf4570e89697b6",
     "assets/source/coconut-014-art_fr_hd.jpg": "a9a20392de57d480c486ad3f02010aec9824a5c8f67e473f6ae94ad36fd0df56",
     "assets/source/coconut-014-detail.jpg": "065e5770e4a918adecbbfbbfe315085e7b6ef9199069664435cbb7fd856cbeb4",
     "assets/source/coconut-015-art_fr_hd.jpg": "47ce0c37913258d941cf3cd57cc60fac5152bb172ea3f70436158cc900b0703d",
@@ -156,7 +156,7 @@
     "assets/source/coconut-016-art_fr_hd.jpg": "49dcb8feb2a63ef27e12b313c465e56d8bfdcc502aff6057601a0c267de01a27",
     "assets/source/coconut-016-detail.jpg": "396d4d8ebc35f62e2bf62a3132480dd13682a275f0d3783d8a20b0dcc3770259",
     "assets/source/coconut-017-art_fr_hd.jpg": "55d82811da9caffe699b0abcfa0fa62cb193b1434fa8ee7f3998a5c8460e8234",
-    "assets/source/coconut-017-detail.jpg": "d7f8f048b5beab9df70e34eba364cb05ea727f8ecfe0e2a5390a811c6b8f62cb",
+    "assets/source/coconut-017-detail.jpg": "d49aa050a5b504078dccc9e9aefd9e7bf2beaad6bcb191ee30e71142eca1beac",
     "assets/source/coconut-018-art_fr_hd.jpg": "11aa72ef6a9b18a3900e23c1c2139c0d365f278014653de245f944f7ddf2e9a3",
     "assets/source/coconut-018-detail.jpg": "2ce3de5d8fece38200be1d5aba1e4a0b3c5403a8e0095ddc2d19f3aaa524751c",
     "assets/source/coconut-019-art_fr_hd.jpg": "e9c1b1b9d1b01524074adbed7c378859764dbe36676e8ae1e2433bb0d6386842",
@@ -168,7 +168,7 @@
     "assets/source/coconut-022-art_fr_hd.jpg": "48de970ef271b43e979db9a091302e3698eac949f137a85db8a74019e36bbbf0",
     "assets/source/coconut-022-detail.jpg": "7f81768112c0f6853910db7ae0f7ed5beaa136082d6ee24b90a83de5b86fbe3e",
     "assets/source/coconut-023-art_fr_hd.jpg": "0b6d11d9512cc54bdcd1f08ca0e66cbc25c94525d69656e4c24af3d30c1d8116",
-    "assets/source/coconut-023-detail.jpg": "f6313f27c6aea20430e456439702bcd4a3e62e659904e82717aff05f2d906e09",
+    "assets/source/coconut-023-detail.jpg": "07f55b6f560eadc68ee200ed85b88489bb8ea56443d2907c9e848311f9d764dd",
     "assets/source/coconut-024-art_fr_hd.jpg": "17d6efa7e44238cbf996eff538b13d4d06c6f13d931ea2639e183a72ad904082",
     "assets/source/coconut-024-detail.jpg": "ba08f34a63c7a5bfd745401662b7d6ca33b6f616d117b07a4f6b951b9b878235",
     "assets/source/coconut-025-art_fr_hd.jpg": "0958095d6cf246ece2128ae791ffa66d358ecad5e42b0906663827bdee125183",
@@ -180,7 +180,7 @@
     "assets/source/coconut-028-art_fr_hd.jpg": "a3c41cb37313b973c175ca1bc957839c97a0e9dba841133821954154cfc2c519",
     "assets/source/coconut-028-detail.jpg": "59dc47e3d62c8a1c0af990237045460548ed775c73eb04292fc29b711e466ba2",
     "assets/source/coconut-029-art_fr_hd.jpg": "30efde9ea00de87a9bf2b729b266065f3aff3edbe328298774b1dec588e5acae",
-    "assets/source/coconut-029-detail.jpg": "6379624bef8853d9e2ff40bf08604df9cbb02bd8b762049cc11de9c422cdc717",
+    "assets/source/coconut-029-detail.jpg": "e77a74bc11dc4c5c217327448c126985697d41706f5b721d268d898b39801329",
     "assets/source/coconut-030-art_fr_hd.jpg": "78bda1bc0a8beb3551a5318386a79aefdef5af08826261a775941a1c01a0f2f8",
     "assets/source/coconut-030-detail.jpg": "baa2d94e477a2e997f5e7c94064d53c7dffb28270adbc68b1ce39d05bab7893a"
   },
@@ -192,7 +192,7 @@
       "official_card_id": "2"
     },
     "coconut-017": {
-      "ref_image_detail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/017_3ed8598a5e8ef195e2a0e7feae5b034a73b70d05.jpg",
+      "ref_image_detail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/017_8dbe53df92df845023c744f9315e5659d342c3d6.jpg",
       "ref_image_settings": "https://api.lorcana.ravensburger.com/images/fr/coconut-cards/017_8b2ed1ecbd6db7815cb64da396b1b45d3fe78909.jpg",
       "ref_image_art_fr_hd": "https://api.lorcana.ravensburger.com/images/fr/set11/22_390010a459997409f70418c61400db7a61c1607c.jpg",
       "official_card_id": "2485"
@@ -288,7 +288,7 @@
       "official_card_id": "1977"
     },
     "coconut-023": {
-      "ref_image_detail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/023_6878934856e62be6701fab31c56059938928fa47.jpg",
+      "ref_image_detail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/023_8cf2b160739c96191684a299c41d421174e1250e.jpg",
       "ref_image_settings": "https://api.lorcana.ravensburger.com/images/fr/coconut-cards/023_d8d88be08139f6b4da170e60b3cbde8cab8bfd8c.jpg",
       "ref_image_art_fr_hd": "https://api.lorcana.ravensburger.com/images/fr/set13/59_3c4d9202a8a2598e596dbd88d1264f0a1f578213.jpg",
       "official_card_id": "3030"
@@ -324,7 +324,7 @@
       "official_card_id": "3103"
     },
     "coconut-013": {
-      "ref_image_detail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/013_bd1af8902b0191ce867e7c2456f7cf5fe7bdc918.jpg",
+      "ref_image_detail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/013_cb3532ca7e87205a13b4b5986994b818a2a7b366.jpg",
       "ref_image_settings": "https://api.lorcana.ravensburger.com/images/fr/coconut-cards/013_cc7a597ca0e78da304280a77adfa72827c644b33.jpg",
       "ref_image_art_fr_hd": "https://api.lorcana.ravensburger.com/images/fr/set3/176_241f6fe08ed20e97064c9e81c9b4666e68fe7588.jpg",
       "official_card_id": "612"
@@ -354,7 +354,7 @@
       "official_card_id": "3021"
     },
     "coconut-029": {
-      "ref_image_detail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/029_a279077dc6f4cd588f01d5f5a9177eceafff80b9.jpg",
+      "ref_image_detail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/029_2cf2961f1d4983406874e429cb75db0671466110.jpg",
       "ref_image_settings": "https://api.lorcana.ravensburger.com/images/fr/coconut-cards/029_8730902e2f5a8c87eb2b37cd30d8c5f2b3760c4d.jpg",
       "ref_image_art_fr_hd": "https://api.lorcana.ravensburger.com/images/fr/set10/156_9087ca5ceb3157f934c88d431778c0e43671156a.jpg",
       "official_card_id": "2345"
@@ -370,5 +370,5 @@
     "en": "80e16c0bdbc446f4b0a354c53e276beefe05c231c978f71ee363b724dbf52fd5",
     "fr": "645b20691ad4b4a8ff9bb10c7fce886b6579d343bbf665f1315c7f4be11bbb96"
   },
-  "verified_at": "2026-10-30"
+  "verified_at": "2026-12-23"
 }
