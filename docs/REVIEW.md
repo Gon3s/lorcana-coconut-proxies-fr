@@ -18,7 +18,7 @@ Le site FR/EN est publié. Pour chaque nouvelle carte ou révision, relire les t
 
 - La source Coconut EN et l'illustration française haute résolution du numéro 156/204, set 10, représentent la même scène. L'identifiant officiel est `2345`.
 - L'effet EN a été transcrit sur l'image Coconut détaillée ; l'effet de la carte standard est différent.
-- Le texte français de l'effet a été validé par l'utilisateur le 19 octobre 2026.
+- Le texte français du premier effet a été validé par l'utilisateur le 19 octobre 2026. Il est remplacé par la révision Beta 2.1 ci-dessous.
 - Les JPEG FR et EN, la page et la quatrième planche A4 de chaque PDF ont été générés. Ces sorties sont reconstruites par la CI à chaque PR.
 
 ## Maui — Demi-requin (`coconut-030`)
@@ -26,3 +26,17 @@ Le site FR/EN est publié. Pour chaque nouvelle carte ou révision, relire les t
 Les textes EN/FR, les sources et les rendus ont été validés par l'utilisateur
 le 30 octobre 2026. Le [compte rendu de revue](reviews/coconut-030.md) conserve
 les textes approuvés, les références, les empreintes et les étapes vérifiées.
+
+## Révision Beta 2.1 (`coconut-013`, `017`, `023`, `029`)
+
+Ravensburger a remplacé les effets de John Silver, Pocahontas, Aladdin & Génie
+et Judy Hopps. Les textes EN/FR, les quatre nouvelles images Coconut et les
+rendus ont été validés par l'utilisateur le 23 décembre 2026.
+
+- Les effets EN sont transcrits sur les nouvelles images. Titres, sous-titres,
+  cartes officielles associées et illustrations sont inchangés.
+- « Appel de l'aventure » est la traduction officielle d'*Adventurous*.
+- John Silver : la source dit « a character », sans préciser « one of your
+  characters » ; le français garde « un personnage ».
+- Pocahontas : le rappel entre parenthèses est en italique sur la source et en
+  caractères droits ici, car le générateur ne gère pas l'italique dans un effet.
